@@ -176,7 +176,7 @@ const ART={狂热之夜:['#2b1b45','#8a4f7d','#150d26','#f3e3c2','house'],敦威
 const artOf=c=>{const [a,b,k,m,p]=ART[c]||ART[c.replace(/^重返/,'')]||['#23404a','#7d9a98','#0e2027','','book'],id='a'+(artOf.n=(artOf.n||0)+1);return `<svg class="art" viewBox="0 0 360 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path fill="url(#${id})" d="M0 0h360v120H0Z"/>${m?`<circle cx="318" cy="30" r="18" fill="${m}"/>`:''}<path d="M0 120V98q60-12 130 2t230 4v16Z" fill="${k}" opacity=".55"/><g fill="${k}">${M[p]}</g></svg>`};
 // 名画都已进入公有领域，图片放在 art 文件夹；没有配画的剧本用上面的矢量画
 const PAINT={狂热之夜:'zealot',敦威治遗产:'dunwich',卡尔克萨之路:'carcosa',失落的时代:'forgotten',万象无终:'circle',食梦者:'dream',印斯茅斯暗潮:'innsmouth',暗与地球之界:'edge',绯红密钥:'scarlet',铁杉谷盛宴:'hemlock','The Drowned City（沉没之城）':'drowned','Brethren of Ash（新版基础）':'ash','Children of Blood':'blood'};
-const paintOf=c=>{const p=PAINT[c]||PAINT[c.replace(/^重返/,'')];return p?`<img class="art" src="art/${p}.jpg" alt="" loading="lazy">`:artOf(c)};
+const paintOf=c=>{const p=PAINT[c]||PAINT[c.replace(/^重返/,'')];return p?`<img class="art" src="${p}.jpg" onerror="this.onerror=null;this.src='art/${p}.jpg'" alt="" loading="lazy">`:artOf(c)};
 const ban=(c,sub)=>`<div class="ban">${paintOf(c)}<b>${esc(c)}</b><span>${sub}</span></div>`;
 
 /* ---------- 调查员：从 ArkhamDB 读，存在本机一周 ---------- */
